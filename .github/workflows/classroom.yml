@@ -128,7 +128,6 @@ jobs:
           DIJKSTRA-CORRECTNESS_RESULTS: "${{steps.dijkstra-correctness.outputs.result}}"
           ASTAR-CORRECTNESS_RESULTS: "${{steps.astar-correctness.outputs.result}}"
           BFS-COST_RESULTS: "${{steps.bfs-cost.outputs.result}}"
-          DFS-COST_RESULTS: "${{steps.dfs-cost.outputs.result}}"
           DIJKSTRA-COST_RESULTS: "${{steps.dijkstra-cost.outputs.result}}"
           ASTAR-COST_RESULTS: "${{steps.astar-cost.outputs.result}}"
           UNIQUE-EXPLORED_RESULTS: "${{steps.unique-explored.outputs.result}}"
@@ -140,7 +139,6 @@ jobs:
             dijkstra-correctness,
             astar-correctness,
             bfs-cost,
-            dfs-cost,
             dijkstra-cost,
             astar-cost,
             unique-explored,

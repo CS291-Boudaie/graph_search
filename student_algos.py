@@ -6,7 +6,7 @@
 
 # Bring your priority queue from assignment 0 here
 # If your priority queue from assignment 0 is not working, you can look into using the
-# heapq module in Python to help you implement a min heap. All the tets from assignment 0 should still pass. 
+# heapq module in Python to help you implement a min heap. All the tests from assignment 0 should still pass. 
 
 
 # --- THE GRAPH OBJECT ---
@@ -18,7 +18,7 @@
 # 3. Stats: You can access the stats of the graph using `graph.stats()`.
 
 # --- HELPERS ---
-# Please paste in your HinHeap and PriorityQueue from Assignment 0.  
+# Please paste in your MinHeap and PriorityQueue from Assignment 0.  
 # If you were not able to get it to work, look into using the `heapq` library to implement the
 # MinHeap functions
 
@@ -43,7 +43,7 @@ class MinHeap:
         Returns None if empty.
         """
         # TODO: Return (priority, item) but do NOT remove
-        # If empty, return None (or raise an error)
+        # If empty, return None
         pass
 
     def add(self, priority, item):

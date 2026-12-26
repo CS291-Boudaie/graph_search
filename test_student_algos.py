@@ -80,6 +80,9 @@ except ImportError:
 # Removed, using utils.py directly
 
 # --- Test Data ---
+# 'explored' is the most nodes a correct implementation should need, however it breaks ties:
+#   - dfs: every reachable node once, since neighbor order and recursion vs. a stack change the route
+#   - dijkstra and A*: every node whose estimated total cost is no more than the best path's cost
 TEST_DATA = [
     {
         'name': 'Basic_Manhattan_Pace_to_Times_Square',
@@ -90,9 +93,9 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 7, 'path_len': 5, 'cost': 45},
-            'dfs': {'explored': 5, 'path_len': 5, 'cost': 45},
+            'dfs': {'explored': 13, 'path_len': 5, 'cost': 45},
             'dijkstra': {'explored': 9, 'path_len': 5, 'cost': 45},
-            'astar_manhattan': {'explored': 4, 'path_len': 5, 'cost': 45},
+            'astar_manhattan': {'explored': 5, 'path_len': 5, 'cost': 45},
             'astar_zero': {'explored': 9, 'path_len': 5, 'cost': 45},
         }
     },
@@ -105,7 +108,7 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 3, 'path_len': 3, 'cost': 11},
-            'dfs': {'explored': 2, 'path_len': 3, 'cost': 21},
+            'dfs': {'explored': 13, 'path_len': 3, 'cost': 21},
             'dijkstra': {'explored': 3, 'path_len': 3, 'cost': 11},
             'astar_manhattan': {'explored': 2, 'path_len': 3, 'cost': 11},
             'astar_zero': {'explored': 3, 'path_len': 3, 'cost': 11},
@@ -120,7 +123,7 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 9, 'path_len': 7, 'cost': 51},
-            'dfs': {'explored': 6, 'path_len': 7, 'cost': 53},
+            'dfs': {'explored': 13, 'path_len': 7, 'cost': 53},
             'dijkstra': {'explored': 9, 'path_len': 7, 'cost': 51},
             'astar_manhattan': {'explored': 7, 'path_len': 7, 'cost': 51},
             'astar_zero': {'explored': 9, 'path_len': 7, 'cost': 51},
@@ -135,9 +138,9 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 7, 'path_len': 5, 'cost': 4},
-            'dfs': {'explored': 4, 'path_len': 5, 'cost': 4},
+            'dfs': {'explored': 8, 'path_len': 5, 'cost': 4},
             'dijkstra': {'explored': 8, 'path_len': 5, 'cost': 4},
-            'astar_manhattan': {'explored': 7, 'path_len': 5, 'cost': 4},
+            'astar_manhattan': {'explored': 8, 'path_len': 5, 'cost': 4},
             'astar_zero': {'explored': 8, 'path_len': 5, 'cost': 4},
         }
     },
@@ -150,9 +153,9 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 23, 'path_len': 9, 'cost': 8},
-            'dfs': {'explored': 8, 'path_len': 9, 'cost': 8},
+            'dfs': {'explored': 24, 'path_len': 9, 'cost': 8},
             'dijkstra': {'explored': 24, 'path_len': 9, 'cost': 8},
-            'astar_manhattan': {'explored': 15, 'path_len': 9, 'cost': 8},
+            'astar_manhattan': {'explored': 24, 'path_len': 9, 'cost': 8},
             'astar_zero': {'explored': 24, 'path_len': 9, 'cost': 8},
         }
     },
@@ -165,10 +168,10 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 10, 'path_len': 5, 'cost': 4},
-            'dfs': {'explored': 4, 'path_len': 5, 'cost': 4},
-            'dijkstra': {'explored': 11, 'path_len': 5, 'cost': 4},
+            'dfs': {'explored': 24, 'path_len': 5, 'cost': 4},
+            'dijkstra': {'explored': 14, 'path_len': 5, 'cost': 4},
             'astar_manhattan': {'explored': 4, 'path_len': 5, 'cost': 4},
-            'astar_zero': {'explored': 12, 'path_len': 5, 'cost': 4},
+            'astar_zero': {'explored': 14, 'path_len': 5, 'cost': 4},
         }
     },
     {
@@ -183,7 +186,7 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 24, 'path_len': 17, 'cost': 16},
-            'dfs': {'explored': 16, 'path_len': 17, 'cost': 16},
+            'dfs': {'explored': 24, 'path_len': 17, 'cost': 16},
             'dijkstra': {'explored': 24, 'path_len': 17, 'cost': 16},
             'astar_manhattan': {'explored': 24, 'path_len': 17, 'cost': 16},
             'astar_zero': {'explored': 24, 'path_len': 17, 'cost': 16},
@@ -198,9 +201,9 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 98, 'path_len': 11, 'cost': 10},
-            'dfs': {'explored': 10, 'path_len': 11, 'cost': 10},
+            'dfs': {'explored': 99, 'path_len': 11, 'cost': 10},
             'dijkstra': {'explored': 99, 'path_len': 11, 'cost': 10},
-            'astar_manhattan': {'explored': 23, 'path_len': 11, 'cost': 10},
+            'astar_manhattan': {'explored': 35, 'path_len': 11, 'cost': 10},
             'astar_zero': {'explored': 99, 'path_len': 11, 'cost': 10},
         }
     },
@@ -213,9 +216,9 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 95, 'path_len': 11, 'cost': 10},
-            'dfs': {'explored': 18, 'path_len': 19, 'cost': 18},
-            'dijkstra': {'explored': 96, 'path_len': 11, 'cost': 10},
-            'astar_manhattan': {'explored': 28, 'path_len': 11, 'cost': 10},
+            'dfs': {'explored': 99, 'path_len': 19, 'cost': 18},
+            'dijkstra': {'explored': 98, 'path_len': 11, 'cost': 10},
+            'astar_manhattan': {'explored': 32, 'path_len': 11, 'cost': 10},
             'astar_zero': {'explored': 98, 'path_len': 11, 'cost': 10},
         }
     },
@@ -243,7 +246,7 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 4, 'path_len': 4, 'cost': 12}, 
-            'dfs': {'explored': 3, 'path_len': 4, 'cost': 12},
+            'dfs': {'explored': 4, 'path_len': 4, 'cost': 12},
             'dijkstra': {'explored': 4, 'path_len': 4, 'cost': 12},
             'astar_manhattan': {'explored': 4, 'path_len': 4, 'cost': 12},
             'astar_zero': {'explored': 4, 'path_len': 4, 'cost': 12},
@@ -271,7 +274,7 @@ TEST_DATA = [
         'expect_failure': False,
         'algos': {
             'bfs': {'explored': 58, 'path_len': 12, 'cost': 492.8650844762792},
-            'dfs': {'explored': 204, 'path_len': 141, 'cost': 6903.0066217396425},
+            'dfs': {'explored': 703, 'path_len': 141, 'cost': 6903.0066217396425},
             'dijkstra': {'explored': 100, 'path_len': 12, 'cost': 492.8650844762792},
             'astar_haversine': {'explored': 12, 'path_len': 12, 'cost': 492.8650844762792},
             'astar_zero': {'explored': 100, 'path_len': 12, 'cost': 492.8650844762792},
@@ -399,17 +402,17 @@ def make_test_cost(scenario, algo_key, expected):
 
 def make_test_unique_explored(scenario, algo_key, expected):
     def test(self):
-        if scenario['expect_failure']:
-             # If expected failure, we might still want to check unique explored count
-             pass
-
-        g, _, _ = run_algo(self, scenario, algo_key)
+        g, path, _ = run_algo(self, scenario, algo_key)
+        if not scenario['expect_failure']:
+            self.assertTrue(path, "Path not found (cannot check exploration)")
         self.assertLessEqual(g.stats()['unique_explored'], expected['explored'], f"{algo_key} unique explored count mismatch")
     return test
 
 def make_test_efficiency_total(scenario, algo_key, expected, multiplier):
     def test(self):
-        g, _, _ = run_algo(self, scenario, algo_key)
+        g, path, _ = run_algo(self, scenario, algo_key)
+        if not scenario['expect_failure']:
+            self.assertTrue(path, "Path not found (cannot check efficiency)")
         
         # If 'explored' is 0, logic is trivial, skip multiplier check or handle gracefully
         limit = expected['explored'] * multiplier

@@ -45,7 +45,7 @@ class Graph(nx.Graph):
     def __getitem__(self, node):
         # self._record(node)
         parent = inspect.stack()[1][3]
-        if parent in ['bfs', 'dfs', 'dijstra', 'astar']:
+        if parent in ['bfs', 'dfs', 'dijkstra', 'a_star']:
             raise Exception("You are using the [] operator on a graph, which is not allowed. Use g.neighbors(node) instead.")
         return super().__getitem__(node)
 
